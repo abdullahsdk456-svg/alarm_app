@@ -1,0 +1,421 @@
+:root {
+    --bg-color: #0b0f19;
+    --card-bg: rgba(23, 32, 51, 0.65);
+    --accent-color: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.35);
+    --danger-color: #f43f5e;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Dynamic Ambient Glow */
+.background-glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0, 0, 0, 0) 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    filter: blur(50px);
+    pointer-events: none;
+}
+
+.app-card {
+    position: relative;
+    z-index: 1;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    width: 90%;
+    max-width: 440px;
+    padding: 32px;
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.clock-section {
+    text-align: center;
+    padding: 24px 16px;
+    background: rgba(11, 15, 25, 0.5);
+    border-radius: 18px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 24px;
+}
+
+.time-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    background: rgba(56, 189, 248, 0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+}
+
+#current-time {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 20px var(--accent-glow);
+    letter-spacing: 1px;
+}
+
+#current-date {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+input {
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: rgba(11, 15, 25, 0.6);
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+button {
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.alarm-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background: rgba(11, 15, 25, 0.4);
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    animation: fadeIn 0.3s ease;
+}
+
+.alarm-info h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem;
+    color: var(--accent-color);
+}
+
+.alarm-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.delete-btn {
+    background: rgba(244, 63, 94, 0.15);
+    color: var(--danger-color);
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    box-shadow: none;
+}
+
+.delete-btn:hover {
+    background: var(--danger-color);
+    color: #fff;
+    transform: none;
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.4);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hidden helper */
+.hidden {
+    display: none !important;
+}
+
+/* Active Ringing Banner in Main Card */
+.ringing-banner {
+    background: rgba(244, 63, 94, 0.15);
+    border: 1px solid var(--danger-color);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: pulseGlow 1.5s infinite alternate;
+}
+
+.ringing-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bell-icon {
+    font-size: 1.5rem;
+    animation: ringBell 0.4s infinite alternate;
+}
+
+.ringing-info h4 {
+    font-size: 0.95rem;
+    color: var(--danger-color);
+    font-weight: 700;
+}
+
+.ringing-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.stop-btn {
+    background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(244, 63, 94, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stop-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(244, 63, 94, 0.6);
+}
+
+.stop-btn.large {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    margin-top: 16px;
+}
+
+/* Non-blocking Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(11, 15, 25, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-card {
+    background: var(--card-bg);
+    border: 1px solid var(--danger-color);
+    box-shadow: 0 0 40px rgba(244, 63, 94, 0.3), 0 20px 50px rgba(0, 0, 0, 0.8);
+    padding: 32px;
+    border-radius: 24px;
+    text-align: center;
+    width: 90%;
+    max-width: 380px;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-alarm-icon {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+    animation: ringBell 0.4s infinite alternate;
+}
+
+.modal-card h2 {
+    color: var(--danger-color);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.modal-card h3 {
+    color: var(--text-main);
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+    text-transform: none;
+}
+
+.modal-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+@keyframes pulseGlow {
+    from {
+        box-shadow: 0 0 10px rgba(244, 63, 94, 0.2);
+    }
+
+    to {
+        box-shadow: 0 0 25px rgba(244, 63, 94, 0.5);
+    }
+}
+
+@keyframes ringBell {
+    from {
+        transform: rotate(-12deg);
+    }
+
+    to {
+        transform: rotate(12deg);
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Mobile & Touch Optimizations */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+}
+
+input, button {
+    min-height: 48px; /* Touch-friendly tap target size for mobile accessibility */
+    font-size: 1rem; /* Prevents auto-zoom on iOS Safari input focus */
+}
+
+button:active, .stop-btn:active, .delete-btn:active {
+    transform: scale(0.97) !important;
+    opacity: 0.9;
+}
+
+/* Responsive Mobile Layouts (iOS & Android) */
+@media (max-width: 480px) {
+    body {
+        align-items: flex-start;
+        padding-top: max(20px, env(safe-area-inset-top));
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+
+    .app-card {
+        width: 94%;
+        padding: 20px 18px;
+        border-radius: 20px;
+        margin: 10px auto;
+    }
+
+    .clock-section {
+        padding: 18px 12px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+    }
+
+    #current-time {
+        font-size: 2.3rem;
+    }
+
+    .input-grid {
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .modal-card {
+        width: 92%;
+        padding: 24px 18px;
+        border-radius: 20px;
+    }
+
+    .modal-alarm-icon {
+        font-size: 2.8rem;
+    }
+
+    .modal-card h2 {
+        font-size: 1.25rem;
+    }
+}

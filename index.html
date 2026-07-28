@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0f19">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CyberAlarm">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <title>CyberAlarm | Mobile Alarm App</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <main class="app-card">
+        <!-- Header Clock -->
+        <section class="clock-section">
+            <div class="time-badge">LIVE TIME</div>
+            <h1 id="current-time">00:00:00</h1>
+            <p id="current-date">Loading date...</p>
+        </section>
+
+        <!-- Active Ringing Alarm Banner (Hidden by default) -->
+        <section id="ringing-banner" class="ringing-banner hidden">
+            <div class="ringing-info">
+                <span class="bell-icon">🔔</span>
+                <div>
+                    <h4 id="banner-alarm-title">Alarm Ringing!</h4>
+                    <p id="banner-alarm-time">00:00</p>
+                </div>
+            </div>
+            <button id="main-stop-btn" class="stop-btn">Stop Alarm</button>
+        </section>
+
+        <!-- Set Alarm Section -->
+        <section class="action-section">
+            <h3>Set New Alarm</h3>
+            <div class="input-grid">
+                <input type="time" id="alarm-time" required>
+                <input type="text" id="alarm-label" placeholder="Alarm Title (e.g. Deep Work)">
+                <button id="add-alarm-btn">
+                    <span>+ Add Alarm</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Active Alarms -->
+        <section class="list-section">
+            <h3>Upcoming Alarms</h3>
+            <ul id="alarms-list">
+                <!-- Injected via JS -->
+            </ul>
+        </section>
+    </main>
+
+    <!-- Alarm Ringing Non-Blocking HTML Modal -->
+    <div id="alarm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <div class="modal-alarm-icon">⏰</div>
+            <h2 id="modal-title">ALARM RINGING!</h2>
+            <h3 id="modal-alarm-label">Alarm</h3>
+            <p id="modal-alarm-time">00:00</p>
+            <div class="modal-actions">
+                <button id="modal-stop-btn" class="stop-btn large">Stop Alarm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
